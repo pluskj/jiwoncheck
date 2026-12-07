@@ -1,6 +1,8 @@
-name: Daily Grant Sync & Build
+name: Daily Grant Sync & Deploy to GitHub Pages
 
 on:
+  push:
+    branches: ["main"]
   schedule:
     # 매일 오전 07:00 KST (22:00 UTC)
     - cron: "0 22 * * *"
@@ -8,9 +10,15 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  sync-and-build:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,12 +29,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collect public grants & generate AI summaries
+      - name: Collect public grants & generate summaries
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python pipeline/collect_grants.py
+
+      - name: Commit updated grants data (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add web/src/data/grants.json web/src/data/meta.json
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): daily public grant sync"
+            git push
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -39,21 +59,29 @@ jobs:
         working-directory: web
         run: npm ci
 
-      - name: Build static pSEO site
+      - name: Build static pSEO site for GitHub Pages
         working-directory: web
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://jiwoncheck.kr' }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH || '/jiwoncheck' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://pluskj.github.io/jiwoncheck' }}
           NEXT_PUBLIC_ADSENSE_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_ID || '' }}
         run: npm run build
 
-      - name: Commit updated grants data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add web/src/data/grants.json web/src/data/meta.json
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-          else
-            git commit -m "chore(data): daily public grant sync"
-            git push
-          fi
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
