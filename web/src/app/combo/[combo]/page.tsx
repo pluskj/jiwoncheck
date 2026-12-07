@@ -9,6 +9,7 @@ import {
   getCategoryInfo,
   getGrantsByCombo,
   SITE_URL,
+  CURRENT_YEAR,
 } from "@/lib/grants";
 import { GrantCard } from "@/components/GrantCard";
 import { AdSlot } from "@/components/AdSlot";
@@ -31,7 +32,7 @@ export async function generateMetadata({
   const catInfo = getCategoryInfo(parsed.categorySlug);
   const count = getGrantsByCombo(parsed.regionSlug, parsed.categorySlug).length;
 
-  const title = `2026 ${regionLabel} ${catInfo.label} 지원금·보조금 (${count}건) — 자격 자가진단`;
+  const title = `${CURRENT_YEAR} ${regionLabel} ${catInfo.label} 지원금·보조금 (${count}건) — 자격 자가진단`;
   const description = `${regionLabel} 지역 ${catInfo.label} 대상 지원사업 ${count}건(전국 공통 포함). 로그인 없이 3줄 요약과 O/X 자가진단으로 신청 가능 여부를 확인하세요.`;
 
   return {
@@ -77,7 +78,7 @@ export default async function ComboPage({
           지역 × 대상 맞춤 큐레이션
         </span>
         <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 {regionLabel} {catInfo.label} 지원금 ({grants.length}건)
+          {CURRENT_YEAR} {regionLabel} {catInfo.label} 지원금 ({grants.length}건)
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           {regionLabel} 소재 {catInfo.label}이 신청할 수 있는 지역 특화 공고와 전국 공통 지원사업을

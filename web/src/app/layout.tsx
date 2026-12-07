@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { SITE_URL, CATEGORY_LIST } from "@/lib/grants";
+import { SITE_URL, CATEGORY_LIST, CURRENT_YEAR } from "@/lib/grants";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "지원금체크 — 2026 정부지원금·보조금 자격 자가진단 & 3줄 요약",
+    default: `지원금체크 — ${CURRENT_YEAR} 정부지원금·보조금 자격 자가진단 & 3줄 요약`,
     template: "%s | 지원금체크",
   },
-  description:
-    "로그인 없이 30초 만에 내가 받을 수 있는 2026 정부지원금·소상공인·청년·창업 보조금을 확인하세요. 보조금24·기업마당 공식 데이터 기반 매일 자동 업데이트.",
+  description: `로그인 없이 30초 만에 내가 받을 수 있는 ${CURRENT_YEAR} 정부지원금·소상공인·청년·창업 보조금을 확인하세요. 보조금24·기업마당 공식 데이터 기반 매일 자동 업데이트.`,
   keywords: [
     "정부지원금",
     "보조금24",
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
     "청년 지원금",
     "창업 지원사업",
     "지원금 자격 진단",
-    "2026 정부지원사업",
+    `${CURRENT_YEAR} 정부지원사업`,
   ],
   openGraph: {
     type: "website",
@@ -70,7 +69,7 @@ export default function RootLayout({
               </span>
               <span className="text-lg">지원금체크</span>
               <span className="hidden rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 sm:inline-block">
-                2026
+                {CURRENT_YEAR}
               </span>
             </Link>
 

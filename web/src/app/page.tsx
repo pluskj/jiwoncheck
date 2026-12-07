@@ -6,6 +6,7 @@ import {
   getActiveRegions,
   getActiveCategories,
   getComboPairs,
+  CURRENT_YEAR,
 } from "@/lib/grants";
 import { QuickMatcher } from "@/components/QuickMatcher";
 import { AdSlot } from "@/components/AdSlot";
@@ -40,7 +41,7 @@ export default function HomePage() {
         </h1>
 
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          회원가입이나 로그인 없이 30초 만에 내가 받을 수 있는 2026 소상공인·청년·창업·중소기업
+          회원가입이나 로그인 없이 30초 만에 내가 받을 수 있는 {CURRENT_YEAR} 소상공인·청년·창업·중소기업
           보조금을 확인하고 공식 신청 페이지로 바로 이동하세요.
         </p>
 
@@ -132,7 +133,7 @@ export default function HomePage() {
               href={`/combo/${item.combo}/`}
               className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
             >
-              2026 {item.regionLabel} {item.categoryLabel} 지원금 ({item.count})
+              {CURRENT_YEAR} {item.regionLabel} {item.categoryLabel} 지원금 ({item.count})
             </Link>
           ))}
         </div>

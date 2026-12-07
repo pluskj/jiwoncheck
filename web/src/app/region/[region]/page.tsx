@@ -7,6 +7,7 @@ import {
   getRegionLabel,
   getGrantsByRegion,
   SITE_URL,
+  CURRENT_YEAR,
 } from "@/lib/grants";
 import { GrantCard } from "@/components/GrantCard";
 import { AdSlot } from "@/components/AdSlot";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const { region } = await params;
   const label = getRegionLabel(region);
   const count = getGrantsByRegion(region).length;
-  const title = `2026 ${label} 정부지원금·보조금 총정리 (${count}건) — 자격 자가진단`;
+  const title = `${CURRENT_YEAR} ${label} 정부지원금·보조금 총정리 (${count}건) — 자격 자가진단`;
   const description = `${label} 거주자·소상공인·청년·기업이 받을 수 있는 ${count}개 정부지원금과 전국 공통 보조금을 3줄 요약과 O/X 자가진단으로 확인하세요.`;
 
   return {
@@ -58,7 +59,7 @@ export default async function RegionPage({
           지역별 맞춤 지원금
         </span>
         <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 {label} 정부지원금·보조금 모아보기 ({grants.length}건)
+          {CURRENT_YEAR} {label} 정부지원금·보조금 모아보기 ({grants.length}건)
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           {region === "nationwide"

@@ -7,6 +7,7 @@ import {
   getCategoryInfo,
   getGrantsByCategory,
   SITE_URL,
+  CURRENT_YEAR,
 } from "@/lib/grants";
 import { GrantCard } from "@/components/GrantCard";
 import { AdSlot } from "@/components/AdSlot";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const { category } = await params;
   const info = getCategoryInfo(category);
   const count = getGrantsByCategory(category).length;
-  const title = `2026 ${info.label} 정부지원금·보조금 총정리 (${count}건) — 3줄 요약`;
+  const title = `${CURRENT_YEAR} ${info.label} 정부지원금·보조금 총정리 (${count}건) — 3줄 요약`;
   const description = `${info.label} 대상 핵심 지원사업(${info.desc}) ${count}건을 로그인 없이 O/X 자격 자가진단으로 바로 확인하세요.`;
 
   return {
@@ -58,7 +59,7 @@ export default async function CategoryPage({
           대상·분야별 지원금
         </span>
         <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 {info.label} 정부지원금 모아보기 ({grants.length}건)
+          {CURRENT_YEAR} {info.label} 정부지원금 모아보기 ({grants.length}건)
         </h1>
         <p className="mt-2 text-sm text-slate-600">{info.desc}</p>
 
