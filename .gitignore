@@ -7,3 +7,4 @@ web/.next/
 __pycache__/
 *.pyc
 .DS_Store
+sites/
