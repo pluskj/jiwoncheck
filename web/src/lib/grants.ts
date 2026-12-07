@@ -49,7 +49,7 @@ export interface GrantsMeta {
 }
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jiwoncheck.kr"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://jiwon.mpluskj.com"
 ).replace(/\/$/, "");
 
 export const REGION_LIST = [
