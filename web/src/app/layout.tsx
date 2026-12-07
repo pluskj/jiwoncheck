@@ -26,6 +26,14 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     siteName: "지원금체크",
   },
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ||
+      "HEbJg7LwQrgBLilapBE8Cu_lrhU4hK3doo69BU7j-1Q",
+    other: process.env.NEXT_PUBLIC_NAVER_VERIFICATION
+      ? { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({
@@ -33,8 +41,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_ID;
+
   return (
     <html lang="ko">
+      <head>
+        {adsenseId && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
         <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
@@ -83,6 +102,12 @@ export default function RootLayout({
                 </Link>
                 <Link href="/region/busan/" className="hover:text-slate-900">
                   부산 지원금
+                </Link>
+                <Link href="/about/" className="hover:text-slate-900">
+                  서비스 소개
+                </Link>
+                <Link href="/privacy/" className="hover:text-slate-900">
+                  개인정보처리방침
                 </Link>
                 <Link href="/sitemap.xml" className="hover:text-slate-900">
                   사이트맵
