@@ -1,0 +1,29 @@
+{
+  "lastUpdated": "2026-12-07T12:39:15+09:00",
+  "totalGrants": 80,
+  "regionCounts": {
+    "gyeongbuk": 4,
+    "gwangju": 5,
+    "jeonbuk": 3,
+    "nationwide": 47,
+    "seoul": 3,
+    "gyeongnam": 6,
+    "gangwon": 2,
+    "daejeon": 2,
+    "jeju": 4,
+    "incheon": 2,
+    "chungnam": 1,
+    "ulsan": 1
+  },
+  "categoryCounts": {
+    "small-business": 5,
+    "sme": 36,
+    "housing-welfare": 23,
+    "startup": 13,
+    "youth": 3
+  },
+  "sourcesUsed": [
+    "기업마당",
+    "보조금24"
+  ]
+}
