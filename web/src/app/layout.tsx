@@ -41,7 +41,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_ID;
+  const adsenseId =
+    process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-5710532873615835";
 
   return (
     <html lang="ko">

@@ -6,7 +6,8 @@ interface AdSlotProps {
 }
 
 export function AdSlot({ slotName, className = "" }: AdSlotProps) {
-  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_ID;
+  const adsenseId =
+    process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-5710532873615835";
 
   if (adsenseId) {
     return (
