@@ -1,29 +1,29 @@
 {
-  "lastUpdated": "2026-12-07T14:32:02+09:00",
+  "lastUpdated": "2026-12-07T15:37:21+09:00",
   "totalGrants": 350,
   "regionCounts": {
-    "nationwide": 231,
+    "nationwide": 229,
     "jeonbuk": 11,
-    "gyeongbuk": 7,
-    "incheon": 6,
+    "gyeongbuk": 10,
+    "incheon": 7,
     "chungnam": 7,
     "gwangju": 16,
     "busan": 6,
-    "gyeongnam": 22,
+    "gyeongnam": 21,
     "seoul": 8,
-    "gangwon": 8,
-    "jeju": 6,
+    "gangwon": 7,
+    "jeju": 7,
     "ulsan": 8,
     "gyeonggi": 8,
-    "chungbuk": 4,
+    "chungbuk": 3,
     "daejeon": 2
   },
   "categoryCounts": {
     "housing-welfare": 146,
     "youth": 21,
-    "sme": 103,
-    "startup": 51,
-    "small-business": 29
+    "sme": 104,
+    "startup": 48,
+    "small-business": 31
   },
   "sourcesUsed": [
     "기업마당",
