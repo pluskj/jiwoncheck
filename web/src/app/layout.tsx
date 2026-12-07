@@ -27,9 +27,10 @@ export const metadata: Metadata = {
     siteName: "지원금체크",
   },
   verification: {
-    google:
-      process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ||
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || [
+      "2XiZVIMaTlvqy2yl8ekmTR9_Ja0qOdhzS90-oYXXeqA",
       "HEbJg7LwQrgBLilapBE8Cu_lrhU4hK3doo69BU7j-1Q",
+    ],
     other: process.env.NEXT_PUBLIC_NAVER_VERIFICATION
       ? { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_VERIFICATION }
       : undefined,
