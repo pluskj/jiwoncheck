@@ -134,31 +134,41 @@ def extract_deadline(period_text: str) -> str | None:
         return None
 
 
-def fetch_gov24(api_key: str, per_page: int = 40) -> list[dict[str, Any]]:
-    params = urllib.parse.urlencode(
-        {
-            "page": 1,
-            "perPage": per_page,
-            "serviceKey": api_key,
-        }
-    )
-    url = f"https://api.odcloud.kr/api/gov24/v3/serviceList?{params}"
-    data = http_get_json(url)
-    items = data.get("data", [])
+def clean_text(raw: Any) -> str:
+    text = re.sub(r"<[^>]+>", " ", str(raw or ""))
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def fetch_gov24(api_key: str, per_page: int = 100, max_pages: int = 2) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for page in range(1, max_pages + 1):
+        params = urllib.parse.urlencode(
+            {
+                "page": page,
+                "perPage": per_page,
+                "serviceKey": api_key,
+            }
+        )
+        url = f"https://api.odcloud.kr/api/gov24/v3/serviceList?{params}"
+        data = http_get_json(url)
+        page_items = data.get("data", [])
+        if not page_items:
+            break
+        items.extend(page_items)
     results: list[dict[str, Any]] = []
 
     for item in items:
-        raw_id = str(item.get("서비스ID", "")).strip()
-        title = str(item.get("서비스명", "")).strip()
+        raw_id = clean_text(item.get("서비스ID", ""))
+        title = clean_text(item.get("서비스명", ""))
         if not title:
             continue
-        org = str(item.get("소관기관명", "정부/지자체")).strip()
-        purpose = str(item.get("서비스목적요약", "")).strip()
-        target = str(item.get("지원대상", "")).strip()
-        criteria = str(item.get("선정기준", "")).strip()
-        benefit = str(item.get("지원내용", "")).strip()
-        period = str(item.get("신청기한", "상시신청")).strip() or "상시신청"
-        apply_method = str(item.get("신청방법", "온라인 또는 방문 신청")).strip()
+        org = clean_text(item.get("소관기관명", "정부/지자체")) or "정부/지자체"
+        purpose = clean_text(item.get("서비스목적요약", ""))
+        target = clean_text(item.get("지원대상", ""))
+        criteria = clean_text(item.get("선정기준", ""))
+        benefit = clean_text(item.get("지원내용", ""))
+        period = clean_text(item.get("신청기한", "상시신청")) or "상시신청"
+        apply_method = clean_text(item.get("신청방법", "온라인 또는 방문 신청"))
         detail_url = str(item.get("상세조회URL", "https://www.gov.kr")).strip()
 
         combined = f"{title} {org} {purpose} {target} {benefit}"
@@ -191,7 +201,7 @@ def fetch_gov24(api_key: str, per_page: int = 40) -> list[dict[str, Any]]:
     return results
 
 
-def fetch_bizinfo(api_key: str, count: int = 40) -> list[dict[str, Any]]:
+def fetch_bizinfo(api_key: str, count: int = 150) -> list[dict[str, Any]]:
     params = urllib.parse.urlencode(
         {
             "crtfcKey": api_key,

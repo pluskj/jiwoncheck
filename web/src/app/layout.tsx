@@ -31,9 +31,11 @@ export const metadata: Metadata = {
       "2XiZVIMaTlvqy2yl8ekmTR9_Ja0qOdhzS90-oYXXeqA",
       "HEbJg7LwQrgBLilapBE8Cu_lrhU4hK3doo69BU7j-1Q",
     ],
-    other: process.env.NEXT_PUBLIC_NAVER_VERIFICATION
-      ? { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_VERIFICATION }
-      : undefined,
+    other: {
+      "naver-site-verification":
+        process.env.NEXT_PUBLIC_NAVER_VERIFICATION ||
+        "7514ad82aa6e41f8f0178b1d9f7041888a017369",
+    },
   },
 };
 

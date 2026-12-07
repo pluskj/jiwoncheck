@@ -14,6 +14,7 @@ export function QuickMatcher({ grants }: QuickMatcherProps) {
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [keyword, setKeyword] = useState<string>("");
+  const [visibleCount, setVisibleCount] = useState<number>(24);
 
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase();
@@ -182,11 +183,24 @@ export function QuickMatcher({ grants }: QuickMatcherProps) {
 
       {/* Results Grid */}
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {filtered.map((grant) => (
-            <GrantCard key={grant.id} grant={grant} />
-          ))}
-        </div>
+        <>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {filtered.slice(0, visibleCount).map((grant) => (
+              <GrantCard key={grant.id} grant={grant} />
+            ))}
+          </div>
+          {filtered.length > visibleCount && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 24)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+              >
+                지원금 더 보기 ({visibleCount} / {filtered.length}건)
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="mt-4 rounded-2xl bg-slate-50 p-8 text-center text-sm text-slate-500">
           선택한 조건과 일치하는 공고가 없습니다. 키워드를 지우거나 전체 지역으로 넓혀보세요.
