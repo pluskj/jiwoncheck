@@ -1,4 +1,8 @@
 const FAMILY_SITES = [
+  { key: "play", name: "Game Collection", desc: "프리셀·스파이더·쥬얼리2·스도쿠", href: "https://play.mpluskj.com/" },
+  { key: "timer", name: "타이머체크", desc: "뽀모도로·스톱워치·헬스 타이머", href: "https://timer.mpluskj.com/" },
+  { key: "test", name: "테스트체크", desc: "MBTI·감정진단·성향 테스트", href: "https://test.mpluskj.com/" },
+  { key: "pick", name: "픽체크", desc: "룰렛·사다리타기·팀 나누기", href: "https://pick.mpluskj.com/" },
   { key: "jiwon", name: "지원금체크", desc: "정부지원금·보조금 자가진단", href: "https://jiwon.mpluskj.com/" },
   { key: "money", name: "금리체크", desc: "예적금·대출 금리 & 이자 계산", href: "https://money.mpluskj.com/" },
   { key: "house", name: "부동산체크", desc: "청약가점·전세안전·취득세·복비", href: "https://house.mpluskj.com/" },
